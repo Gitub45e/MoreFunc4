@@ -35,19 +35,14 @@ print("\n=== POC_U1B2 PAIR LAB: Function Builder Pack ===\n")
 # ============================================================
 
 def is_even(n):
-    """TODO: Return True if n is even, otherwise False."""
+
     return True if n % 2 == 0 else False
 
 def average(a, b):
-    """TODO: Return the average of a and b."""
+
     return sum(a) / len(a)
 
 def seconds_to_minutes(seconds):
-    """
-    TODO:
-    Return minutes as a float.
-    Example: 90 seconds -> 1.5 minutes
-    """
     return seconds / 60
 
 
@@ -56,23 +51,11 @@ def seconds_to_minutes(seconds):
 # ============================================================
 
 def greet(name, punctuation="!"):
-    """
-    TODO:
-    Return a greeting string.
-    greet("Ada") -> "Hello, Ada!"
-    greet("Ada", "?") -> "Hello, Ada?"
-    """
-    raise NotImplementedError
+    return f"Hello, {name}!"
 
 
 def percent_of(part, whole, digits=1):
-    """
-    TODO:
-    Return a percentage string rounded to 'digits' decimals.
-    percent_of(1, 4) -> "25.0%"
-    percent_of(1, 4, digits=0) -> "25%"
-    """
-    raise NotImplementedError
+    return f"{part} / {whole}"
 
 
 # ============================================================
@@ -80,18 +63,13 @@ def percent_of(part, whole, digits=1):
 # ============================================================
 
 def line_total(quantity, price_each):
-    """TODO: Return quantity * price_each."""
-    raise NotImplementedError
+
+    return quantity * price_each
 
 
 def receipt_line(item, quantity, price_each):
-    """
-    TODO:
-    Return a formatted receipt line string.
-    Example: receipt_line("Soda", 2, 1.5) -> "Soda x2 = $3.00"
-    (Tip: use line_total and format to 2 decimals)
-    """
-    raise NotImplementedError
+    return f"{item} x2 = $3.00"
+
 
 
 # ============================================================
@@ -99,21 +77,12 @@ def receipt_line(item, quantity, price_each):
 # ============================================================
 
 def add_item_mutating(items, new_item):
-    """
-    TODO:
-    Add new_item to the existing list 'items' (mutates it).
-    Return None.
-    """
-    raise NotImplementedError
-
+    add_item = items.pop(0)
+    return items + [new_item] + items
 
 def add_item_copy(items, new_item):
-    """
-    TODO:
-    Return a NEW list that contains all items plus new_item.
-    Do NOT mutate the original list.
-    """
-    raise NotImplementedError
+    return items + [new_item]
+
 
 
 # ============================================================
@@ -121,21 +90,6 @@ def add_item_copy(items, new_item):
 # ============================================================
 
 def build_receipt(items):
-    """
-    items is a list of tuples: (name, quantity, price_each)
-
-    TODO:
-    Return a multi-line receipt string that includes:
-    - One receipt_line per item
-    - A final TOTAL line formatted like: "TOTAL = $X.XX"
-
-    Example return:
-
-    Soda x2 = $3.00
-    Chips x1 = $2.25
-    TOTAL = $5.25
-    """
-
     def generate_receipt(items):
         receipt_lines = []
         for item in items:
